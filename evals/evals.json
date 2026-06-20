@@ -1,0 +1,29 @@
+{
+  "skill_name": "web-article-download",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把这个网页保存到本地 https://mp.weixin.qq.com/s/abc123def",
+      "expected_output": "识别为微信公众号链接，执行 python -m download --url 下载文章，在项目根目录下创建以文章标题命名的子目录，同时生成 .md 和 .html 双格式文件，告知用户文件路径后结束",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "下载这个掘金文章 https://juejin.cn/post/7400000000 到本地",
+      "expected_output": "识别为通用网页链接，执行 python -m download --url 下载网页，在项目根目录下创建以文章标题命名的子目录，保存为 .md 文件，告知用户文件路径后结束",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "下载这个GitHub项目 https://github.com/anthropics/claude-code",
+      "expected_output": "识别为 GitHub 仓库主页，在项目根目录下创建以 owner_repo 命名的子目录，优先 Scrapling 抓取 README，降级 raw README.md 下载，告知用户文件路径后结束",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "帮我把这个微信文章下载到本地并上传到飞书文档 https://mp.weixin.qq.com/s/xxxxx",
+      "expected_output": "先下载微信文章到本地标题目录（.md + .html 双格式），然后询问用户是否指定已有飞书文档，调用 feishu_doc.py 上传到飞书云文档，告知用户飞书文档链接",
+      "files": []
+    }
+  ]
+}
